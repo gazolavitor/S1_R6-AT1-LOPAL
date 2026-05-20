@@ -5,7 +5,7 @@ for (let i = 0; i < 5; i++) {
     let numero;
 
     while(true){
-        numero = Number(prompt("Digite algum número[" + (i + 1) + "]:"));
+        numero = Number(prompt("Digite um número qualquer[" + (i + 1) + "]:"));
 
         if (isNaN(numero)) {
             alert("Você não digitou um número!");            
@@ -16,14 +16,14 @@ for (let i = 0; i < 5; i++) {
 
 
     numeros[i] = {
-        numeroDigitado: numero,
+        numeroSelecionado: numero,
     }
 }
-
-let mensagem = "=== NÚMEROS DIGITADOS ===\n\n";
+// \n quebra linha no alert
+let mensagem = "   NÚMEROS DIGITADOS   \n\n";
 
 for (let i = 0; i < numeros.length; i++) {
-    mensagem += "Número Digitado: " + numeros[i].numeroDigitado + "\n";
+    mensagem += "Número Selecionado: " + numeros[i].numeroSelecionado + "\n";
     mensagem += "--------------------\n";
     
 }
