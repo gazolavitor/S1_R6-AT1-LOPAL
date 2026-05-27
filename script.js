@@ -1,27 +1,49 @@
-let personagem = {nome: "", obra: "", tipo: "" };
-while (true) {
-    personagem.nome = prompt("Digite o nome do(a) personagem que deseja: ");
-    if (personagem.nome.trim() == "") {
-            alert("Nome inválido!");
-        }else{
-            break; // Vai "brecar" o looping
-        }
-    }
-     while (true) {
-    personagem.obra = prompt("Qual o nome da obra do seu personagem? (de um filme, série ou jogo)");
-        if (personagem.obra.trim() == "") {
-            alert("Nome da obra inválido!");
-        }else{
-            break; // Vai "brecar" o looping
-        }
-    }
-  while (true) {
-    personagem.tipo = prompt("Seu personagem é de que tipo de obra?(filme, série ou jogo?)")
-    if (personagem.tipo.trim() == "") {
-            alert("Nome do tipo da obra inválido!");
-        }else{
-            break; // Vai "brecar" o looping
-        }
-    }
+let produtosAlimenticios = [];
+let soma = 0;
 
-alert(`Seu personagem se chama ${personagem.nome}, O nome da obra em que ele pertence se chama ${personagem.obra}, E o(a) ${personagem.obra} é do tipo de obra: ${personagem.tipo}!`)
+alert("INSIRA OS PRODUTOS ALIMENTÍCIOS ABAIXO");
+
+for (let i = 0; i < 5; i++) {
+  let produtoInserido;
+
+  while (true) {
+    produtoInserido = prompt(i + 1 + "º Produto:");
+
+    if (produtoInserido.trim() == "") {
+      alert("Você não escreveu nada aí amigo!");
+    } else {
+      break;
+    }
+  }
+
+  let precoProduto;
+
+  while (true) {
+    precoProduto = Number(
+      prompt("Informe o valor do " + (i + 1) + "º Produto:"),
+    );
+
+    if (isNaN(precoProduto)) {
+      alert("Você não inseriu nenhum valor!");
+    } else {
+      soma = soma + precoProduto;
+      break;
+    }
+  }
+
+  produtosAlimenticios[i] = {
+    produtosInseridos: produtoInserido,
+    preco: precoProduto,
+  };
+}
+
+let mensagem = "--- PRODUTOS ALIMENTÍCIOS ---- \n\n";
+
+for (let i = 0; i < produtosAlimenticios.length; i++) {
+  mensagem +=
+    i + 1 + "º Produto: " + produtosAlimenticios[i].produtosInseridos + "\n";
+  mensagem += "Preço: R$ " + produtosAlimenticios[i].preco.toFixed(2) + "\n";
+  mensagem += "---------------------------\n";
+}
+mensagem += "Valor Total: R$ " + soma.toFixed(2);
+alert(mensagem);
