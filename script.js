@@ -1,49 +1,49 @@
-let produtosAlimenticios = [];
+let produtos = [];
 let soma = 0;
 
-alert("INSIRA OS PRODUTOS ALIMENTÍCIOS ABAIXO");
-
 for (let i = 0; i < 5; i++) {
-  let produtoInserido;
+    let nome;
 
-  while (true) {
-    produtoInserido = prompt(i + 1 + "º Produto:");
+    while(true){
+        nome = prompt("Digite o nome do produto["+ (i + 1) + "]:");
 
-    if (produtoInserido.trim() == "") {
-      alert("Você não escreveu nada aí amigo!");
-    } else {
-      break;
+        //trim remove espaços daa variável
+        if (nome.trim() == "") {
+            alert("Nome inválido!");
+        }else{
+            break; // Vai "brecar" o looping
+        }
     }
-  }
 
-  let precoProduto;
+    let preco;
 
-  while (true) {
-    precoProduto = Number(
-      prompt("Informe o valor do " + (i + 1) + "º Produto:"),
-    );
+    while(true){
+        preco = Number(prompt("Digite o preço do produto[" + (i + 1) + "]:"));
 
-    if (isNaN(precoProduto)) {
-      alert("Você não inseriu nenhum valor!");
-    } else {
-      soma = soma + precoProduto;
-      break;
+        if (isNaN(preco) || preco < 0){
+            alert("Você não digitou um número!");            
+        }else{
+          soma += preco;
+            break;
+        }
     }
-  }
 
-  produtosAlimenticios[i] = {
-    produtosInseridos: produtoInserido,
-    preco: precoProduto,
-  };
+
+    produtos[i] = {
+        nomeProduto: nome,
+        precoProduto: preco
+    }
+}
+// \n quebra a linha no alert!
+let mensagem = "=== PRODUTOS ===\n\n";
+
+for (let i = 0; i < produtos.length; i++) {
+    mensagem += "Produto: " + produtos[i].nomeProduto + "\n";
+    mensagem += "Preço: R$ " + produtos[i].precoProduto.toFixed(2) + "\n";
+    mensagem += "--------------------\n";
+    
 }
 
-let mensagem = "--- PRODUTOS ALIMENTÍCIOS ---- \n\n";
+mensagem += "\nTotal: R$ " + soma.toFixed(2);
 
-for (let i = 0; i < produtosAlimenticios.length; i++) {
-  mensagem +=
-    i + 1 + "º Produto: " + produtosAlimenticios[i].produtosInseridos + "\n";
-  mensagem += "Preço: R$ " + produtosAlimenticios[i].preco.toFixed(2) + "\n";
-  mensagem += "---------------------------\n";
-}
-mensagem += "Valor Total: R$ " + soma.toFixed(2);
 alert(mensagem);
